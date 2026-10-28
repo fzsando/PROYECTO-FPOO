@@ -5,15 +5,16 @@ class Vehiculo;
 
 class ZonaParqueo {
 private:
+    int numero;
     Vehiculo* vehiculo;
 
 public:
-    ZonaParqueo();
+    ZonaParqueo(int numero = 0);
 
     bool estaLibre();
-    bool estacionarVehiculo(Vehiculo* vehiculo);
+    void ocupar(Vehiculo* v);
+    void liberar();
     Vehiculo* getVehiculo();
-    void liberarZona();
 };
 
 #endif

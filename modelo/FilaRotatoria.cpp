@@ -1,11 +1,16 @@
 #include "FilaRotatoria.h"
 
 FilaRotatoria::FilaRotatoria(int capacidad) {
-    this->capacidad = capacidad;
+    if (capacidad > 0) {
+        this->capacidad = capacidad;
+    } else {
+        this->capacidad = 0;
+    }
+
     cantidad = 0;
     posicionEmbarque = 0;
 
-    for (int i = 0; i < capacidad; i++) {
+    for (int i = 0; i < this->capacidad; i++) {
         pasajeros.push_back(Pasajero(""));
     }
 }
@@ -18,37 +23,52 @@ bool FilaRotatoria::estaLlena() {
     return cantidad == capacidad;
 }
 
-int FilaRotatoria::getCantidad() {
-    return cantidad;
-}
+bool FilaRotatoria::agregarPasajero(Pasajero pasajero) {
+    if (estaLlena()) {
+        return false;
+    }
 
-void FilaRotatoria::agregarPasajero(Pasajero pasajero) {
-    if (!estaLlena()) {
-        for (int i = 0; i < capacidad; i++) {
-            int posicion = (posicionEmbarque + i) % capacidad;
+    for (int i = 0; i < capacidad; i++) {
+        int posicion =
+            (posicionEmbarque + i) % capacidad;
 
-            if (pasajeros[posicion].getColor() == "") {
-                pasajeros[posicion] = pasajero;
-                cantidad++;
-                return;
-            }
+        if (pasajeros[posicion].getColor() == "") {
+            pasajeros[posicion] = pasajero;
+            cantidad++;
+            return true;
         }
     }
+
+    return false;
 }
 
-Pasajero FilaRotatoria::obtenerPasajeroEmbarque() {
-    return pasajeros[posicionEmbarque];
+Pasajero FilaRotatoria::pasajeroEnEmbarque() {
+    if (capacidad > 0) {
+        return pasajeros[posicionEmbarque];
+    }
+
+    return Pasajero("");
 }
 
-void FilaRotatoria::eliminarPasajeroEmbarque() {
-    if (!estaVacia() &&
+Pasajero FilaRotatoria::sacarPasajeroEnEmbarque() {
+    if (capacidad > 0 &&
         pasajeros[posicionEmbarque].getColor() != "") {
+
+        Pasajero pasajero =
+            pasajeros[posicionEmbarque];
 
         pasajeros[posicionEmbarque] = Pasajero("");
         cantidad--;
+
+        return pasajero;
     }
+
+    return Pasajero("");
 }
 
-void FilaRotatoria::girar() {
-    posicionEmbarque = (posicionEmbarque + 1) % capacidad;
+void FilaRotatoria::rotar() {
+    if (capacidad > 0) {
+        posicionEmbarque =
+            (posicionEmbarque + 1) % capacidad;
+    }
 }

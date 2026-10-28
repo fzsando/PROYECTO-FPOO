@@ -4,20 +4,20 @@ void FilaEstatica::agregarPasajero(Pasajero pasajero) {
     pasajeros.push(pasajero);
 }
 
+Pasajero FilaEstatica::sacarPrimerPasajero() {
+    if (!pasajeros.empty()) {
+        Pasajero pasajero = pasajeros.front();
+        pasajeros.pop();
+        return pasajero;
+    }
+
+    return Pasajero("");
+}
+
 bool FilaEstatica::estaVacia() {
     return pasajeros.empty();
 }
 
-Pasajero FilaEstatica::obtenerPrimerPasajero() {
-    return pasajeros.front();
-}
-
-void FilaEstatica::eliminarPrimerPasajero() {
-    if (!pasajeros.empty()) {
-        pasajeros.pop();
-    }
-}
-
-int FilaEstatica::cantidadPasajeros() {
+int FilaEstatica::cantidad() {
     return pasajeros.size();
 }

@@ -1,4 +1,3 @@
-
 #ifndef PASAJERO_H
 #define PASAJERO_H
 
@@ -11,7 +10,6 @@ private:
 
 public:
     Pasajero(string color);
-
     string getColor();
 };
 
