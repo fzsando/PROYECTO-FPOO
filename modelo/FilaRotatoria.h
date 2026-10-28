@@ -15,14 +15,12 @@ private:
 public:
     FilaRotatoria(int capacidad);
 
-    bool estaVacia();
+    void rotar();
+    Pasajero pasajeroEnEmbarque();
+    Pasajero sacarPasajeroEnEmbarque();
+    bool agregarPasajero(Pasajero pasajero);
     bool estaLlena();
-    int getCantidad();
-
-    void agregarPasajero(Pasajero pasajero);
-    Pasajero obtenerPasajeroEmbarque();
-    void eliminarPasajeroEmbarque();
-    void girar();
+    bool estaVacia();
 };
 
 #endif
