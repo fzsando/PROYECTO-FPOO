@@ -1,5 +1,5 @@
 #include "Bus.h"
 
-int Bus::getCapacidad() const{
-    return 40;
+void Bus::mover(){
+    
 }

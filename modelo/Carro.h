@@ -3,9 +3,11 @@
 #include "Vehiculo.h"
 
 class Carro : public Vehiculo {
-
+    private: 
+        const double largo=0;
+        const double ancho=0;//tamaño de este objeto por confirmar 
     public:
-        Carro();
-        int getCapacidad () const override;
+        void mover ();
+        
 };
 #endif 

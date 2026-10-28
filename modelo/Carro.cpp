@@ -1,5 +1,5 @@
 #include "Carro.h"
 
-int Carro::getCapacidad() const{
-    return 16;
+void Carro::mover (){
+
 }
