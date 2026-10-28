@@ -11,10 +11,9 @@ private:
 
 public:
     void agregarPasajero(Pasajero pasajero);
+    Pasajero sacarPrimerPasajero();
     bool estaVacia();
-    Pasajero obtenerPrimerPasajero();
-    void eliminarPrimerPasajero();
-    int cantidadPasajeros();
+    int cantidad();
 };
 
 #endif
