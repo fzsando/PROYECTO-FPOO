@@ -9,17 +9,19 @@ private:
     int filas;
     int columnas;
     std::vector<Vehiculo*> vehiculos;
+    std::vector<vector<int>>grid;
 
 public:
     Tablero(int filas, int columnas);
 
     bool agregarVehiculo(Vehiculo* v);
     bool hayColision(const Vehiculo* v) const;
-    bool moverVehiculo(int id);
+    //bool puedeMover(const Vehiculo* v);
+    Vehiculo* puedeMover(bool confirmacionMov);
     bool estaFuera(const Vehiculo* v) const;
 
     int getFilas() const;
-    int getColumnas() const;
+    int getColumnas() const; 
 };
 
 #endif
