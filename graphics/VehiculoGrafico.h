@@ -22,6 +22,13 @@ public:
     int getId() const;
     void setResaltado(bool resaltado);
 
+    // Mueve el dibujo sin cambiar su celda (lo usan las animaciones).
+    void setDesplazamiento(sf::Vector2f desplazamiento);
+
+    // Muestra u oculta la etiqueta con cuantos pasajeros caben (en la zona de parqueo
+    // no hace falta, porque la zona ya dibuja los asientos).
+    void setMostrarCapacidad(bool mostrar);
+
 protected:
     // POLIMORFISMO: cada tipo de vehiculo se ve distinto.
     virtual void dibujarCarroceria(sf::RenderTarget& destino, const sf::RenderStates& estados) const = 0;
@@ -36,7 +43,8 @@ private:
     void dibujarResaltado(sf::RenderTarget& destino, const sf::RenderStates& estados) const;
     void dibujarFlecha(sf::RenderTarget& destino, const sf::RenderStates& estados) const;
     void dibujarNumero(sf::RenderTarget& destino) const;
-    sf::Transform transformacion(sf::Vector2f desplazamiento = {0.f, 0.f}) const;
+    void dibujarCapacidad(sf::RenderTarget& destino) const;
+    sf::Transform transformacion(sf::Vector2f extra = {0.f, 0.f}) const;
 
     DatosVehiculo datos;
     sf::FloatRect area;
@@ -45,6 +53,8 @@ private:
     float largo;
     float angulo;
     bool resaltado = false;
+    bool mostrarCapacidad = true;
+    sf::Vector2f desplazamiento{0.f, 0.f};
 };
 
 // FABRICA: el unico lugar que conoce las clases concretas (CarroGrafico, BusGrafico).

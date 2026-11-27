@@ -2,6 +2,7 @@
 #include "CarroGrafico.h"
 #include "BusGrafico.h"
 #include "Colores.h"
+#include "PasajeroGrafico.h"
 #include "Recursos.h"
 #include <algorithm>
 
@@ -26,9 +27,9 @@ VehiculoGrafico::VehiculoGrafico(const DatosVehiculo& datos, sf::FloatRect areaO
     angulo = anguloDe(datos.direccion);
 }
 
-sf::Transform VehiculoGrafico::transformacion(sf::Vector2f desplazamiento) const {
+sf::Transform VehiculoGrafico::transformacion(sf::Vector2f extra) const {
     sf::Transform t;
-    t.translate(centro + desplazamiento);
+    t.translate(centro + desplazamiento + extra);
     t.rotate(sf::degrees(angulo));
     return t;
 }
@@ -42,6 +43,8 @@ void VehiculoGrafico::dibujar(sf::RenderTarget& destino) const {
     dibujarCarroceria(destino, estados);  // <- llamada polimorfica
     dibujarFlecha(destino, estados);
     dibujarNumero(destino);
+    if (mostrarCapacidad)
+        dibujarCapacidad(destino);
 }
 
 void VehiculoGrafico::dibujarSombra(sf::RenderTarget& destino) const {
@@ -79,15 +82,36 @@ void VehiculoGrafico::dibujarNumero(sf::RenderTarget& destino) const {
     float radio = std::max(11.f, ancho * 0.26f);
     sf::CircleShape placa(radio);
     placa.setOrigin({radio, radio});
-    placa.setPosition(centro);
+    placa.setPosition(centro + desplazamiento);
     placa.setFillColor(sf::Color(255, 255, 255, 235));
     placa.setOutlineColor(Colores::textoOscuro);
     placa.setOutlineThickness(2.f);
     destino.draw(placa);
 
     sf::Text numero = Texto::crear(std::to_string(datos.id), static_cast<unsigned>(radio * 1.15f), Colores::textoOscuro);
-    Texto::centrar(numero, centro);
+    Texto::centrar(numero, centro + desplazamiento);
     destino.draw(numero);
+}
+
+void VehiculoGrafico::dibujarCapacidad(sf::RenderTarget& destino) const {
+    // Etiqueta en la parte trasera del vehiculo: icono de persona + cuantos caben.
+    sf::Vector2f trasera = transformacion().transformPoint({0.f, largo / 2.f - ancho * 0.30f});
+
+    sf::Vector2f tamano{34.f, 18.f};
+    sf::RectangleShape fondo(tamano);
+    fondo.setOrigin(tamano / 2.f);
+    fondo.setPosition(trasera);
+    fondo.setFillColor(sf::Color(30, 30, 30, 200));
+    fondo.setOutlineColor(sf::Color(255, 255, 255, 160));
+    fondo.setOutlineThickness(1.f);
+    destino.draw(fondo);
+
+    PasajeroGrafico icono("BLANCO", {trasera.x - 8.f, trasera.y - 1.f}, 11.f);
+    icono.dibujar(destino);
+
+    sf::Text cantidad = Texto::crear(std::to_string(datos.capacidad), 12);
+    Texto::centrar(cantidad, {trasera.x + 7.f, trasera.y});
+    destino.draw(cantidad);
 }
 
 bool VehiculoGrafico::contiene(sf::Vector2f punto) const {
@@ -96,6 +120,8 @@ bool VehiculoGrafico::contiene(sf::Vector2f punto) const {
 
 int VehiculoGrafico::getId() const { return datos.id; }
 void VehiculoGrafico::setResaltado(bool valor) { resaltado = valor; }
+void VehiculoGrafico::setDesplazamiento(sf::Vector2f valor) { desplazamiento = valor; }
+void VehiculoGrafico::setMostrarCapacidad(bool valor) { mostrarCapacidad = valor; }
 const DatosVehiculo& VehiculoGrafico::getDatos() const { return datos; }
 sf::Color VehiculoGrafico::getColor() const { return Colores::desdeNombre(datos.color); }
 float VehiculoGrafico::getAncho() const { return ancho; }

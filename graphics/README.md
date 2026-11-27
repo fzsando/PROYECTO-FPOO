@@ -1,7 +1,9 @@
 # Parte gráfica (SFML 3)
 
-Módulo que dibuja el juego: tablero, vehículos, zonas de parqueo, filas de pasajeros
-y mensajes (avisos, victoria, derrota).
+Módulo que dibuja el juego: fila rotatoria, pasajeros que faltan de cada color,
+zonas de parqueo, tablero, vehículos (con cuántos pasajeros caben) y mensajes
+(avisos, victoria, derrota). Además **anima** los cambios: el vehículo elegido avanza
+recto por su carril, y los vehículos llenos se van de su zona.
 
 **La parte gráfica no decide nada del juego.** No valida movimientos ni detecta la
 victoria o la derrota: eso lo hacen el `Controlador` y el modelo. La vista solo
@@ -21,11 +23,12 @@ cd graphics
 make run
 ```
 
-La demo (`test_graphics.cpp`) usa una lógica **falsa** solo para probar los gráficos:
-- Clic en un vehículo o escribir su número + Enter: el vehículo se "estaciona".
-- Escribir `0` + Enter: pantalla de derrota.
-- Cada vez que estacionas, los vehículos que ya estaban reciben pasajeros; los que se llenan se van y liberan su zona.
-- Sacar todos los vehículos del tablero: pantalla de victoria.
+La demo (`test_graphics.cpp`) usa una lógica **falsa**, solo para probar los gráficos:
+- Haz clic en un vehículo, o escribe su número + Enter. El vehículo avanza recto hasta
+  chocar o hasta salir del tablero.
+- Si sale, se estaciona, suben los pasajeros de su color y, cuando se llena, se va.
+- Saca los 6 vehículos para ganar (por ejemplo, en el orden 1, 6, 3, 2, 4, 5).
+- Escribe `0` + Enter para ver la pantalla de derrota.
 
 ## Cómo se aplican los principios de POO
 
@@ -38,6 +41,8 @@ La demo (`test_graphics.cpp`) usa una lógica **falsa** solo para probar los gr�
   `mostrarMensaje()` y `pedirSeleccion()`.
 
 ### Polimorfismo
+- `VehiculoEnMovimiento` (la animación) también es un `ElementoGrafico`, así que la
+  pantalla la actualiza y la dibuja igual que a todo lo demás.
 - `PantallaJuego` guarda la escena en un
   `std::vector<std::unique_ptr<ElementoGrafico>>` y la dibuja con un solo ciclo:
   ```cpp
@@ -55,7 +60,7 @@ La demo (`test_graphics.cpp`) usa una lógica **falsa** solo para probar los gr�
 - Un `.h` y un `.cpp` por clase, y cada una tiene una sola responsabilidad.
 - El módulo **no incluye nada de `modelo/`**. Recibe el estado en estructuras
   simples (`DatosGraficos.h`: `EstadoGrafico`, `DatosVehiculo`, `DatosZona`,
-  `DatosFilas`). Así se puede probar sin la lógica, y si el modelo cambia por dentro
+  `DatosFilas`, `DatosGrupo`). Así se puede probar sin la lógica, y si el modelo cambia por dentro
   no hay que tocar los gráficos.
 - `Colores`, `Medidas` y `Recursos` concentran la paleta, la distribución de la
   pantalla y la carga de texturas y fuente.
@@ -68,7 +73,9 @@ ElementoGrafico (abstracta)
  ├── TableroGrafico
  ├── ZonaParqueoGrafica      (contiene un VehiculoGrafico)
  ├── FilasPasajerosGrafica   (contiene PasajeroGrafico)
+ ├── GruposPasajerosGrafica  (pasajeros que faltan por color)
  ├── PasajeroGrafico
+ ├── VehiculoEnMovimiento    (animación; contiene un VehiculoGrafico)
  ├── VehiculoGrafico (abstracta)
  │    ├── CarroGrafico
  │    └── BusGrafico
@@ -78,8 +85,24 @@ ElementoGrafico (abstracta)
            ├── MensajeVictoria
            └── MensajeDerrota
 
-PantallaJuego   → ventana; arma la escena y la dibuja
+PantallaJuego   → ventana; arma la escena, anima los cambios y la dibuja
 ```
+
+## Animaciones: la vista no decide nada
+
+`PantallaJuego::actualizar(estado)` compara el estado nuevo con el anterior y anima
+**solo la diferencia**:
+
+| Qué cambió entre los dos estados | Qué se ve |
+|---|---|
+| Un vehículo del tablero está en otra celda | Se desliza recto hasta la nueva celda (se detuvo antes de chocar) |
+| Un vehículo ya no está en el tablero | Avanza recto en su dirección y desaparece por el borde |
+| Una zona ya no tiene el vehículo que tenía | El vehículo se va hacia arriba (se llenó) |
+
+Por eso el Controlador debe llamar a `actualizar()` **después de cada paso**: después
+de mover, después del abordaje y después de liberar las zonas. Con `pausa(segundos)`
+se puede dejar la pantalla quieta un momento para que se vea el abordaje, y con
+`setAnimaciones(false)` se desactivan las animaciones.
 
 ## Cómo conectarlo con el Controlador (`IVista`)
 
@@ -110,7 +133,8 @@ public:
         }
         pantalla.actualizar(estado);
     }
-    // mostrarZonas y mostrarFilas: igual, llenando estado.zonas y estado.filasPasajeros.
+    // mostrarZonas y mostrarFilas: igual, llenando estado.zonas, estado.filasPasajeros
+    // y estado.grupos (cuantos pasajeros faltan de cada color).
 
     void mostrarMensaje(std::string m) override {
         pantalla.mostrarMensaje(TipoMensaje::Aviso, m);

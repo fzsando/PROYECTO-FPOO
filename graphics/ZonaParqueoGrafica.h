@@ -11,6 +11,10 @@ public:
     ZonaParqueoGrafica(const DatosZona& datos, sf::FloatRect area);
     void dibujar(sf::RenderTarget& destino) const override;
 
+    // Rectangulo donde se dibuja un vehiculo estacionado dentro de una zona.
+    // (Tambien lo usa la animacion del vehiculo que se va de la zona.)
+    static sf::FloatRect areaVehiculo(const DatosVehiculo& vehiculo, sf::FloatRect areaZona);
+
 private:
     void dibujarAsientos(sf::RenderTarget& destino) const;
 

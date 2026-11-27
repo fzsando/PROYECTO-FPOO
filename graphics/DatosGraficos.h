@@ -44,12 +44,19 @@ struct DatosFilas {
     int cantidadEstatica = 0;            // pasajeros que siguen esperando en la fila estatica
 };
 
+// Un grupo de pasajeros del mismo color y cuantos faltan por subir a un vehiculo.
+struct DatosGrupo {
+    std::string color;
+    int faltan = 0;
+};
+
 struct EstadoGrafico {
     int filas = 6;
     int columnas = 6;
     std::vector<DatosVehiculo> vehiculos;  // vehiculos que siguen en el tablero
     std::vector<DatosZona> zonas;          // las 4 zonas de parqueo
     DatosFilas filasPasajeros;
+    std::vector<DatosGrupo> grupos;        // pasajeros que faltan por color
 };
 
 // Conversiones desde el formato de los niveles .txt ("ARRIBA", "BUS", ...)

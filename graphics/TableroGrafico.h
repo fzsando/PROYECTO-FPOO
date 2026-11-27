@@ -11,6 +11,7 @@ public:
 
     // Rectangulo en pixeles que ocupa un bloque de celdas.
     sf::FloatRect rectanguloCeldas(int x, int y, int ancho, int alto) const;
+    sf::FloatRect getArea() const;  // rectangulo de todo el tablero
     float getTamanoCelda() const;
 
 private:

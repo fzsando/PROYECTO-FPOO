@@ -3,14 +3,10 @@
 #include "Recursos.h"
 #include <algorithm>
 
-namespace {
-    const float anchoFilaRotatoria = 410.f;  // el resto queda para la fila estatica
-}
-
 FilasPasajerosGrafica::FilasPasajerosGrafica(const DatosFilas& datos, sf::FloatRect area)
     : datos(datos), area(area) {
     int puestos = std::max<int>(1, static_cast<int>(datos.rotatoria.size()));
-    separacion = std::min(42.f, (anchoFilaRotatoria - 20.f) / puestos);
+    separacion = std::min(42.f, (area.size.x - 20.f) / puestos);
     radioPuesto = std::min(16.f, separacion * 0.42f);
 
     for (int i = 0; i < static_cast<int>(datos.rotatoria.size()); i++) {
@@ -24,7 +20,8 @@ sf::Vector2f FilasPasajerosGrafica::centroPuesto(int indice) const {
 }
 
 void FilasPasajerosGrafica::dibujar(sf::RenderTarget& destino) const {
-    sf::Text titulo = Texto::crear("Fila rotatoria", 14, Colores::textoOscuro);
+    sf::Text titulo = Texto::crear("Fila rotatoria   (en espera: " + std::to_string(datos.cantidadEstatica) + ")",
+                                   14, Colores::textoOscuro);
     titulo.setPosition({area.position.x + 4.f, area.position.y - 4.f});
     destino.draw(titulo);
 
@@ -67,17 +64,4 @@ void FilasPasajerosGrafica::dibujar(sf::RenderTarget& destino) const {
         marcador.setOutlineThickness(1.f);
         destino.draw(marcador);
     }
-
-    // Fila estatica: icono + cantidad que espera
-    float xEstatica = area.position.x + anchoFilaRotatoria + 15.f;
-    sf::Text tituloEstatica = Texto::crear("En espera", 14, Colores::textoOscuro);
-    tituloEstatica.setPosition({xEstatica, area.position.y - 4.f});
-    destino.draw(tituloEstatica);
-
-    PasajeroGrafico icono("BLANCO", {xEstatica + 18.f, area.position.y + 53.f}, 26.f);
-    icono.dibujar(destino);
-
-    sf::Text cantidad = Texto::crear("x " + std::to_string(datos.cantidadEstatica), 22, Colores::textoOscuro);
-    cantidad.setPosition({xEstatica + 40.f, area.position.y + 38.f});
-    destino.draw(cantidad);
 }
