@@ -9,7 +9,10 @@
 //   ./test_graphics --capturas d  -> guarda imagenes de ejemplo en la carpeta d (sin interaccion)
 //
 // En la demo: elige un vehiculo (clic o numero + Enter) y se "estaciona" en una zona libre.
-// Escribe 0 para ver la pantalla de derrota. Estaciona todos para ver la de victoria.
+// Cada vez que estacionas, los vehiculos que ya estaban reciben pasajeros y,
+// si se llenan, se van y liberan su zona.
+// Escribe 0 para ver la pantalla de derrota. Saca todos los vehiculos del tablero
+// para ver la de victoria.
 
 #include "PantallaJuego.h"
 #include "Recursos.h"
@@ -80,6 +83,23 @@ bool estacionarDemo(EstadoGrafico& estado, int id, std::string& mensaje) {
     return true;
 }
 
+// Logica FALSA: los vehiculos estacionados reciben pasajeros; los que se llenan
+// se van y liberan su zona (como en la HU-06). Devuelve cuantos se fueron.
+int abordarDemo(EstadoGrafico& estado) {
+    int salieron = 0;
+    for (DatosZona& zona : estado.zonas) {
+        if (!zona.ocupada)
+            continue;
+        DatosVehiculo& v = zona.vehiculo;
+        v.ocupados = std::min(v.capacidad, v.ocupados + v.capacidad / 2);
+        if (v.ocupados == v.capacidad) {
+            zona.ocupada = false;
+            salieron++;
+        }
+    }
+    return salieron;
+}
+
 int demoInteractiva() {
     PantallaJuego pantalla;
     EstadoGrafico estado = estadoInicial();
@@ -95,7 +115,12 @@ int demoInteractiva() {
             break;
         }
         std::string mensaje;
+        bool existe = std::any_of(estado.vehiculos.begin(), estado.vehiculos.end(),
+                                  [id](const DatosVehiculo& v) { return v.id == id; });
+        int salieron = existe ? abordarDemo(estado) : 0;
         estacionarDemo(estado, id, mensaje);
+        if (salieron > 0)
+            mensaje += salieron == 1 ? " (un vehículo lleno salió)" : " (salieron vehículos llenos)";
         pantalla.actualizar(estado);
         pantalla.mostrarMensaje(TipoMensaje::Aviso, mensaje);
 

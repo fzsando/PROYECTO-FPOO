@@ -24,7 +24,8 @@ make run
 La demo (`test_graphics.cpp`) usa una lógica **falsa** solo para probar los gráficos:
 - Clic en un vehículo o escribir su número + Enter: el vehículo se "estaciona".
 - Escribir `0` + Enter: pantalla de derrota.
-- Estacionar todos: pantalla de victoria.
+- Cada vez que estacionas, los vehículos que ya estaban reciben pasajeros; los que se llenan se van y liberan su zona.
+- Sacar todos los vehículos del tablero: pantalla de victoria.
 
 ## Cómo se aplican los principios de POO
 
