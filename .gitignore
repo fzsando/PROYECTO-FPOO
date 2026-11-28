@@ -1,1 +1,5 @@
 prueba
+
+# Compilados de la parte grafica
+graphics/*.o
+graphics/test_graphics
