@@ -1,12 +1,9 @@
-#include "vista/Vista.h"
+#include "vista/VistaGrafica.h"
 #include "controlador/Controlador.h"
 
 int main() {
-    // iniciamos el juego con la vista y el controlador
-    Vista vistaConsola;
-    Controlador juego(&vistaConsola);
-    
+    VistaGrafica vistaGui;
+    Controlador juego(&vistaGui);
     juego.iniciarJuego();
-    
     return 0;
 }

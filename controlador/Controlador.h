@@ -7,23 +7,38 @@
 #include "../modelo/FilaEstatica.h"
 #include "../modelo/FilaRotatoria.h"
 #include "../modelo/ZonaParqueo.h"
+#include <string>
+#include <vector>
 
 class Controlador {
 private:
-    Tablero* tablero; // puntero porque el tablero cambia segun el nivel
+    Tablero* tablero;
     FilaEstatica filaEstatica;
     FilaRotatoria* filaRotatoria;
     ZonaParqueo zonas[4];
-    IVista* vista; 
+    IVista* vista;
     CargadorNivel cargador;
 
+    std::vector<std::string> rutasNiveles;
+    int nivelActual;
+
+    void limpiarNivel();
+    void llenarRotatoriaDesdeEstatica();
+    void refrescarVista();
+    int buscarZonaLibre();
+    bool jugarNivel(const std::string& rutaNivel);
+
 public:
-    Controlador(IVista* v); 
+    Controlador(IVista* v);
+    ~Controlador();
+
     void iniciarJuego();
     void procesarSeleccion(int id);
     bool moverVehiculo(int id);
     void cicloAbordaje();
+    void liberarZonasLlenas();
     bool hayVictoria();
     bool hayDerrota();
 };
+
 #endif
