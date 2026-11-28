@@ -171,3 +171,5 @@ o sea, el programa se ejecuta desde la raíz del repositorio. La demo usa `"./"`
 porque se ejecuta dentro de `graphics/`.
 
 La fuente es DejaVu Sans Bold, de licencia libre.
+
+Se uso Claude code para la realizacion de la arquitectura, hacer el archivo README.md, el Makefile, etc.
