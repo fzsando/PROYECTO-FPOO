@@ -13,7 +13,7 @@ public:
     void agregarPasajero(Pasajero pasajero);
     Pasajero sacarPrimerPasajero();
     bool estaVacia();
-    int cantidad();
+    int cantidad() const;
 };
 
 #endif
