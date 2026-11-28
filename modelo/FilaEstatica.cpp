@@ -18,6 +18,6 @@ bool FilaEstatica::estaVacia() {
     return pasajeros.empty();
 }
 
-int FilaEstatica::cantidad() {
+int FilaEstatica::cantidad() const {
     return pasajeros.size();
 }
