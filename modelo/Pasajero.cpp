@@ -7,3 +7,7 @@ Pasajero::Pasajero(string color) {
 string Pasajero::getColor() const {
     return color;
 }
+
+bool Pasajero::esVacio() const {
+    return color.empty();
+}

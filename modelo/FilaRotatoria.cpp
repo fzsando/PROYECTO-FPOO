@@ -15,24 +15,24 @@ FilaRotatoria::FilaRotatoria(int capacidad) {
     }
 }
 
-bool FilaRotatoria::estaVacia() {
+bool FilaRotatoria::estaVacia() const {
     return cantidad == 0;
 }
 
-bool FilaRotatoria::estaLlena() {
+bool FilaRotatoria::estaLlena() const {
     return cantidad == capacidad;
 }
 
 bool FilaRotatoria::agregarPasajero(Pasajero pasajero) {
-    if (estaLlena()) {
+    // un pasajero vacio no es un pasajero: no ocupa puesto
+    if (pasajero.esVacio() || estaLlena()) {
         return false;
     }
 
     for (int i = 0; i < capacidad; i++) {
-        int posicion =
-            (posicionEmbarque + i) % capacidad;
+        int posicion = (posicionEmbarque + i) % capacidad;
 
-        if (pasajeros[posicion].getColor() == "") {
+        if (pasajeros[posicion].esVacio()) {
             pasajeros[posicion] = pasajero;
             cantidad++;
             return true;
@@ -42,7 +42,7 @@ bool FilaRotatoria::agregarPasajero(Pasajero pasajero) {
     return false;
 }
 
-Pasajero FilaRotatoria::pasajeroEnEmbarque() {
+Pasajero FilaRotatoria::pasajeroEnEmbarque() const {
     if (capacidad > 0) {
         return pasajeros[posicionEmbarque];
     }
@@ -51,11 +51,8 @@ Pasajero FilaRotatoria::pasajeroEnEmbarque() {
 }
 
 Pasajero FilaRotatoria::sacarPasajeroEnEmbarque() {
-    if (capacidad > 0 &&
-        pasajeros[posicionEmbarque].getColor() != "") {
-
-        Pasajero pasajero =
-            pasajeros[posicionEmbarque];
+    if (capacidad > 0 && !pasajeros[posicionEmbarque].esVacio()) {
+        Pasajero pasajero = pasajeros[posicionEmbarque];
 
         pasajeros[posicionEmbarque] = Pasajero("");
         cantidad--;
@@ -68,10 +65,10 @@ Pasajero FilaRotatoria::sacarPasajeroEnEmbarque() {
 
 void FilaRotatoria::rotar() {
     if (capacidad > 0) {
-        posicionEmbarque =
-            (posicionEmbarque + 1) % capacidad;
+        posicionEmbarque = (posicionEmbarque + 1) % capacidad;
     }
 }
+
 vector<string> FilaRotatoria::colores() const {
     vector<string> resultado;
     for (const Pasajero& p : pasajeros) {
@@ -82,3 +79,4 @@ vector<string> FilaRotatoria::colores() const {
 
 int FilaRotatoria::getPosicionEmbarque() const { return posicionEmbarque; }
 int FilaRotatoria::getCapacidad() const { return capacidad; }
+int FilaRotatoria::getCantidad() const { return cantidad; }

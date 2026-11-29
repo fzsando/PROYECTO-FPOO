@@ -1,0 +1,9 @@
+# Documentacion Doxygen. Generar con:  doxygen Doxyfile   (salida en docs_doxygen/html)
+PROJECT_NAME           = "Bus Fever Party"
+OUTPUT_DIRECTORY       = docs_doxygen
+INPUT                  = modelo controlador vista
+FILE_PATTERNS          = *.h *.cpp
+RECURSIVE              = YES
+EXTRACT_ALL            = YES
+GENERATE_LATEX         = NO
+OPTIMIZE_OUTPUT_FOR_C  = NO

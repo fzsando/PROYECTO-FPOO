@@ -6,14 +6,16 @@
 #include "../modelo/Tablero.h"
 #include "../modelo/FilaEstatica.h"
 #include "../modelo/FilaRotatoria.h"
-#include "../modelo/ZonaParqueo.h"
+#include "../modelo/GestorParqueo.h"
+#include "CicloAbordaje.h"
 
 class Controlador {
 private:
     Tablero* tablero; // puntero porque el tablero cambia segun el nivel
     FilaEstatica filaEstatica;
     FilaRotatoria* filaRotatoria;
-    ZonaParqueo zonas[4];
+    GestorParqueo parqueo;   // las 4 zonas de parqueo
+    CicloAbordaje ciclo;     // regla de abordaje, victoria y bloqueo
     IVista* vista; 
     CargadorNivel cargador;
 
@@ -25,5 +27,8 @@ public:
     void cicloAbordaje();
     bool hayVictoria();
     bool hayDerrota();
+
+private:
+    void refrescarFilasYZonas();
 };
 #endif

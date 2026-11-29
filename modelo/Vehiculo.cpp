@@ -1,20 +1,31 @@
 #include "Vehiculo.h"
 #include "Tablero.h"
 
-Vehiculo::Vehiculo(int _orientacion, std::string _color, int _posX, int _posY, int _largo, int _ancho)
-    :abordo(0), orientacion(_orientacion), color(_color), posX(_posX), posY(_posY), largo(_largo), ancho(_ancho) {
+Vehiculo::Vehiculo(int _orientacion, std::string _color, int _posX, int _posY,
+                   int _largo, int _ancho, int _capacidad, int _id)
+    : id(_id), orientacion(_orientacion), color(_color), posX(_posX), posY(_posY),
+      largo(_largo), ancho(_ancho), capacidad(_capacidad), abordo(0) {
 
 }
 
+Vehiculo::~Vehiculo() {}
+
 //void Vehiculo::mover(bool confirmacion){}
 
-bool Vehiculo::estaLleno(){
-    if (abordo==this->getCapacidad()){
-        return true;
-    }
-    else {
-        return false;
-    }
+bool Vehiculo::estaLleno() const{
+    return abordo >= this->getCapacidad();
+}
+
+int Vehiculo::getCapacidad() const{
+    return capacidad;
+}
+
+int Vehiculo::getId() const{
+    return id;
+}
+
+int Vehiculo::getOcupados() const{
+    return abordo;
 }
 
 int Vehiculo::getPositionX() const{
@@ -53,9 +64,11 @@ void Vehiculo::setAbordo(){
     abordo++;
 }
 
-void Vehiculo::subirPasajeros(Pasajero &pasajero){
-    if (pasajero.getColor()==color){
+bool Vehiculo::subirPasajeros(const Pasajero &pasajero){
+    if (pasajero.getColor()==color && !estaLleno()){
         this->setAbordo();
+        return true;
     }
+    return false;
 }  
 
