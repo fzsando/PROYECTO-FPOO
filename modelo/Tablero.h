@@ -16,7 +16,7 @@ public:
 
     void addVehiculoGrid(const std::vector<Vehiculo*> &vehiculos);
     bool puedeMover(const Vehiculo* v);
-    void eliminarVehiculo(const Vehiculo* v);
+    void Tablero::eliminarVehiculo(const Vehiculo* v);
 
     int getFilas() const;// es util conocer las filas y las columnas? 
     int getColumnas() const; 
