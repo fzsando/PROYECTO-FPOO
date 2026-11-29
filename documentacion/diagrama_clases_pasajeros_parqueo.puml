@@ -1,0 +1,111 @@
+@startuml
+' Subdiagrama: pasajeros, parqueo y abordaje (version actual del codigo).
+' Para integrarlo al diagrama completo (drawio) copiar las clases nuevas/cambiadas.
+skinparam classAttributeIconSize 0
+
+class Pasajero {
+  - color : string
+  + Pasajero(color : string)
+  + getColor() : string
+  + esVacio() : bool
+}
+
+class FilaEstatica {
+  - pasajeros : queue<Pasajero>
+  + agregarPasajero(p : Pasajero) : void
+  + sacarPrimerPasajero() : Pasajero
+  + estaVacia() : bool
+  + cantidad() : int
+}
+
+class FilaRotatoria {
+  - pasajeros : vector<Pasajero>
+  - capacidad : int
+  - cantidad : int
+  - posicionEmbarque : int
+  + FilaRotatoria(capacidad : int)
+  + colores() : vector<string>
+  + getPosicionEmbarque() : int
+  + getCapacidad() : int
+  + getCantidad() : int
+  + rotar() : void
+  + pasajeroEnEmbarque() : Pasajero
+  + sacarPasajeroEnEmbarque() : Pasajero
+  + agregarPasajero(p : Pasajero) : bool
+  + estaLlena() : bool
+  + estaVacia() : bool
+}
+
+abstract class Vehiculo {
+  - id : int
+  - capacidad : int
+  - abordo : int
+  + estaLleno() : bool
+  + subirPasajeros(p : Pasajero) : bool
+  + {abstract} getTipo() : string
+  + getCapacidad() : int
+  + getId() : int
+  + getOcupados() : int
+}
+class Carro { + getTipo() : string }
+class Bus   { + getTipo() : string }
+
+class ZonaParqueo {
+  - numero : int
+  - vehiculo : Vehiculo*
+  + estaLibre() : bool
+  + ocupar(v : Vehiculo*) : bool
+  + liberar() : void
+  + getVehiculo() : Vehiculo*
+  + getNumero() : int
+}
+
+class GestorParqueo {
+  + {static} NUM_ZONAS : int = 4
+  - zonas : ZonaParqueo[4]
+  + hayZonaLibre() : bool
+  + todasOcupadas() : bool
+  + cantidadOcupadas() : int
+  + estacionar(v : Vehiculo*) : bool
+  + liberar(v : Vehiculo*) : bool
+  + buscarVehiculoParaColor(color : string) : Vehiculo*
+  + hayVehiculoConAsientos() : bool
+  + getZonas() : ZonaParqueo*
+}
+
+class CicloAbordaje {
+  + llenarRotatoria(e : FilaEstatica, r : FilaRotatoria) : void
+  + ejecutar(e, r, g : GestorParqueo, alCambiar) : ResultadoAbordaje
+  + puedeAbordarAlguno(r, g) : bool
+  + hayVictoria(e, r) : bool
+  + hayBloqueo(r, g) : bool
+}
+
+class ResultadoAbordaje <<struct>> {
+  + abordaron : int
+  + giros : int
+  + despachados : Vehiculo*[]
+}
+
+class Controlador {
+  - parqueo : GestorParqueo
+  - ciclo : CicloAbordaje
+  + cicloAbordaje() : void
+  + hayVictoria() : bool
+  + hayDerrota() : bool
+}
+
+Vehiculo <|-- Carro
+Vehiculo <|-- Bus
+FilaEstatica o-- Pasajero
+FilaRotatoria o-- Pasajero
+GestorParqueo *-- "4" ZonaParqueo
+ZonaParqueo --> "0..1" Vehiculo
+Vehiculo ..> Pasajero : sube
+CicloAbordaje ..> FilaEstatica
+CicloAbordaje ..> FilaRotatoria
+CicloAbordaje ..> GestorParqueo
+CicloAbordaje ..> ResultadoAbordaje
+Controlador *-- GestorParqueo
+Controlador *-- CicloAbordaje
+@enduml

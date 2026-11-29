@@ -3,3 +3,9 @@ prueba
 # Compilados de la parte grafica
 graphics/*.o
 graphics/test_graphics
+
+# Pruebas unitarias compiladas
+tests/test_*
+!tests/test_*.cpp
+
+docs_doxygen/

@@ -1,4 +1,3 @@
-
 #include "ZonaParqueo.h"
 
 ZonaParqueo::ZonaParqueo(int numero) {
@@ -6,20 +5,26 @@ ZonaParqueo::ZonaParqueo(int numero) {
     vehiculo = nullptr;
 }
 
-bool ZonaParqueo::estaLibre() {
+bool ZonaParqueo::estaLibre() const {
     return vehiculo == nullptr;
 }
 
-void ZonaParqueo::ocupar(Vehiculo* v) {
+bool ZonaParqueo::ocupar(Vehiculo* v) {
     if (estaLibre() && v != nullptr) {
         vehiculo = v;
+        return true;
     }
+    return false;
 }
 
 void ZonaParqueo::liberar() {
     vehiculo = nullptr;
 }
 
-Vehiculo* ZonaParqueo::getVehiculo() {
+Vehiculo* ZonaParqueo::getVehiculo() const {
     return vehiculo;
+}
+
+int ZonaParqueo::getNumero() const {
+    return numero;
 }

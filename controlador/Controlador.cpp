@@ -17,6 +17,9 @@ void Controlador::iniciarJuego() {
         return; 
     }
 
+    // la rotatoria arranca llena con los primeros pasajeros de la estatica
+    ciclo.llenarRotatoria(filaEstatica, *filaRotatoria);
+
     vista->mostrarMensaje("\nnivel cargado. empezando partida...\n");
     
     bool juegoTerminado = false;
@@ -56,16 +59,33 @@ bool Controlador::moverVehiculo(int id) {
 }
 
 void Controlador::cicloAbordaje() {
-    // falta logica de abordar automatica
-    vista->mostrarMensaje("iniciando ciclo de abordaje automatico...");
+    if (filaRotatoria == nullptr) return;
+
+    ResultadoAbordaje r = ciclo.ejecutar(filaEstatica, *filaRotatoria, parqueo,
+                                         [this]() { refrescarFilasYZonas(); });
+
+    if (r.abordaron > 0) {
+        vista->mostrarMensaje("abordaron " + to_string(r.abordaron) + " pasajeros");
+    }
+    // los vehiculos llenos ya salieron de su zona; el controlador los borra
+    for (Vehiculo* v : r.despachados) {
+        vista->mostrarMensaje("vehiculo " + to_string(v->getId()) + " (" + v->getColor() +
+                              ") se lleno y dejo la zona libre");
+        delete v;
+    }
 }
 
 bool Controlador::hayVictoria() {
-    // falta chequear si todos abordaron
-    return false;
+    if (filaRotatoria == nullptr) return false;
+    return ciclo.hayVictoria(filaEstatica, *filaRotatoria);
 }
 
 bool Controlador::hayDerrota() {
-    // falta chequear si hubo bloqueo
-    return false;
+    if (filaRotatoria == nullptr) return false;
+    return ciclo.hayBloqueo(*filaRotatoria, parqueo);
+}
+
+void Controlador::refrescarFilasYZonas() {
+    vista->mostrarFilas(filaEstatica, *filaRotatoria);
+    vista->mostrarZonas(parqueo.getZonas());
 }
