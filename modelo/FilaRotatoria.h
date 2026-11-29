@@ -14,6 +14,9 @@ private:
 
 public:
     FilaRotatoria(int capacidad);
+    vector<string> colores() const;
+    int getPosicionEmbarque() const;
+    int getCapacidad() const;
 
     void rotar();
     Pasajero pasajeroEnEmbarque();

@@ -10,7 +10,7 @@ private:
 
 public:
     Pasajero(string color);
-    string getColor();
+    string getColor() const;
 };
 
 #endif

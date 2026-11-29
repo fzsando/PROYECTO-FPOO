@@ -72,3 +72,13 @@ void FilaRotatoria::rotar() {
             (posicionEmbarque + 1) % capacidad;
     }
 }
+vector<string> FilaRotatoria::colores() const {
+    vector<string> resultado;
+    for (const Pasajero& p : pasajeros) {
+        resultado.push_back(p.getColor());
+    }
+    return resultado;
+}
+
+int FilaRotatoria::getPosicionEmbarque() const { return posicionEmbarque; }
+int FilaRotatoria::getCapacidad() const { return capacidad; }
