@@ -11,7 +11,7 @@ class Vehiculo {
         int posX, posY;
         
     public: 
-        Vehiculo(int _orientacion, std::string _color, int _posX, int _posY, double _largo, double _ancho);
+        Vehiculo(int _orientacion, std::string _color, int _posX, int _posY, int _largo, int _ancho);
         //void mover(bool confirmacion); 
         bool estaLleno();
         void subirPasajeros(Pasajero &pasajero);
@@ -24,15 +24,15 @@ class Vehiculo {
         virtual int getCapacidad () const=0;
         int getPositionX() const;
         int getPositionY() const;
-        double getLargo() const;
-        double getAncho() const;
+        int getLargo() const;
+        int getAncho() const;
         std::string getColor() const;
         int getOrientacion() const;
 
         void setPositionX(double nuevaPosX);
         void setPositionY(double nuevaPosY);
         void setAbordo();
-        void setCapacidad();
+        //void setCapacidad();
 
 };
 

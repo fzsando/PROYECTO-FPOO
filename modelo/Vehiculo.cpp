@@ -1,7 +1,7 @@
 #include "Vehiculo.h"
 #include "Tablero.h"
 
-Vehiculo::Vehiculo(int _orientacion, std::string _color, int _posX, int _posY, double _largo, double _ancho)
+Vehiculo::Vehiculo(int _orientacion, std::string _color, int _posX, int _posY, int _largo, int _ancho)
     :abordo(0), orientacion(_orientacion), color(_color), posX(_posX), posY(_posY), largo(_largo), ancho(_ancho) {
 
 }
@@ -25,11 +25,11 @@ int Vehiculo::getPositionY() const{
     return posY ;
 }
 
-double Vehiculo::getLargo() const{
+int Vehiculo::getLargo() const{
     return largo;
 }
 
-double Vehiculo::getAncho() const{
+int Vehiculo::getAncho() const{
     return ancho;
 }
 
