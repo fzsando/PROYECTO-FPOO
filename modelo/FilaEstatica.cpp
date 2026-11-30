@@ -14,10 +14,10 @@ Pasajero FilaEstatica::sacarPrimerPasajero() {
     return Pasajero("");
 }
 
-bool FilaEstatica::estaVacia() {
+bool FilaEstatica::estaVacia() const {
     return pasajeros.empty();
 }
 
-int FilaEstatica::cantidad() {
+int FilaEstatica::cantidad() const {
     return pasajeros.size();
 }

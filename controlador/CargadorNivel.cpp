@@ -53,9 +53,9 @@ bool CargadorNivel::cargar(string rutaArchivo, IVista* vista, Tablero*& tablero,
             
             // creamos el vehiculo respetando los parametros 
             if (tipo == "CARRO") {
-                nuevoVehiculo = new Carro(orientacion, color, x, y);
+                nuevoVehiculo = new Carro(orientacion, color, x, y, capTxt, id);
             } else if (tipo == "BUS") {
-                nuevoVehiculo = new Bus(orientacion, color, x, y);
+                nuevoVehiculo = new Bus(orientacion, color, x, y, capTxt, id);
             }
             
             // falta agregarlo al tablero

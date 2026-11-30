@@ -4,11 +4,11 @@
 #include "../modelo/FilaEstatica.h"
 #include "../modelo/FilaRotatoria.h"
 #include "../modelo/ZonaParqueo.h"
+#include "../modelo/GestorParqueo.h"
 #include <algorithm>
 #include <map>
 
 VistaGrafica::VistaGrafica() {
-    // ruta base de texturas y fuentes ejecutando desde la raiz del proyecto
     Recursos::setCarpeta("graphics/");
 }
 
@@ -35,13 +35,13 @@ void VistaGrafica::mostrarTablero(Tablero& t) {
         DatosVehiculo d;
         d.id = v->getId();
         d.color = v->getColor();
-        d.x = static_cast<int>(v->getPositionX());
-        d.y = static_cast<int>(v->getPositionY());
+        d.x = v->getPositionX();
+        d.y = v->getPositionY();
         d.direccion = direccionDesdeEntero(v->getOrientacion());
-        d.largo = static_cast<int>(v->getLargo());
+        d.largo = v->getLargo();
         d.capacidad = v->getCapacidad();
         d.ocupados = v->getOcupados();
-        d.tipo = (d.largo >= 3) ? TipoVehiculo::Bus : TipoVehiculo::Carro;
+        d.tipo = (v->getTipo() == "BUS") ? TipoVehiculo::Bus : TipoVehiculo::Carro;
 
         registrarColor(d.color);
         estado.vehiculos.push_back(d);
@@ -50,9 +50,9 @@ void VistaGrafica::mostrarTablero(Tablero& t) {
 
 void VistaGrafica::mostrarZonas(ZonaParqueo z[]) {
     estado.zonas.clear();
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < GestorParqueo::NUM_ZONAS; i++) {
         DatosZona dz;
-        dz.numero = i + 1;
+        dz.numero = z[i].getNumero();
         dz.ocupada = !z[i].estaLibre();
 
         if (dz.ocupada && z[i].getVehiculo() != nullptr) {
@@ -60,10 +60,10 @@ void VistaGrafica::mostrarZonas(ZonaParqueo z[]) {
             dz.vehiculo.id = v->getId();
             dz.vehiculo.color = v->getColor();
             dz.vehiculo.direccion = Direccion::Arriba;
-            dz.vehiculo.largo = static_cast<int>(v->getLargo());
+            dz.vehiculo.largo = v->getLargo();
             dz.vehiculo.capacidad = v->getCapacidad();
             dz.vehiculo.ocupados = v->getOcupados();
-            dz.vehiculo.tipo = (dz.vehiculo.largo >= 3) ? TipoVehiculo::Bus : TipoVehiculo::Carro;
+            dz.vehiculo.tipo = (v->getTipo() == "BUS") ? TipoVehiculo::Bus : TipoVehiculo::Carro;
             registrarColor(dz.vehiculo.color);
         }
         estado.zonas.push_back(dz);
@@ -71,10 +71,9 @@ void VistaGrafica::mostrarZonas(ZonaParqueo z[]) {
 }
 
 void VistaGrafica::mostrarFilas(FilaEstatica& e, FilaRotatoria& r) {
-    estado.filasPasajeros.rotatoria.clear();
-    for (Pasajero p : r.getPasajeros()) {
-        estado.filasPasajeros.rotatoria.push_back(p.getColor());
-        registrarColor(p.getColor());
+    estado.filasPasajeros.rotatoria = r.colores();
+    for (const std::string& color : estado.filasPasajeros.rotatoria) {
+        registrarColor(color);
     }
     estado.filasPasajeros.posicionEmbarque = r.getPosicionEmbarque();
     estado.filasPasajeros.cantidadEstatica = e.cantidad();
@@ -86,7 +85,6 @@ void VistaGrafica::recalcularGrupos() {
         faltantes[c] = 0;
     }
 
-    // cada asiento libre equivale a un pasajero que falta por subir
     for (const DatosVehiculo& v : estado.vehiculos) {
         faltantes[v.color] += (v.capacidad - v.ocupados);
     }

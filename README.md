@@ -57,3 +57,21 @@ linux/mac: ./juego
 [ ] implementar el chequeo de victoria (parqueo lleno) o derrota.
 
 [ ] migrar la vista de consola a los graficos sfml de mike.
+
+## Pruebas unitarias
+
+Las pruebas usan `assert` y no necesitan librerias externas. Desde la raiz del repositorio:
+
+```bash
+make -C tests test
+```
+
+Compila y corre `test_pasajeros_filas`, `test_parqueo_vehiculos`, `test_abordaje` y `test_vista_filas_zonas`. Tambien se pueden borrar los ejecutables con `make -C tests clean`.
+
+## Documentacion de pasajeros, parqueo y abordaje
+
+| Archivo | Que es |
+|---|---|
+| `documentacion/documentacion_crc.md` | fichas CRC (incluye `GestorParqueo` y `CicloAbordaje`) |
+| `documentacion/diagrama_clases_pasajeros_parqueo.puml` | subdiagrama UML de esta parte, version actual del codigo |
+| `documentacion/informe_poo_solid_pasajeros_parqueo.md` | informe de POO y SOLID de esta parte |

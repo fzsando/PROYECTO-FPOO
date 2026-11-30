@@ -1,36 +1,46 @@
 #include "Vehiculo.h"
+#include "Tablero.h"
 
-Vehiculo::Vehiculo(int _orientacion, std::string _color, double _posX, double _posY, double _largo, double _ancho){
-    orientacion=_orientacion;
-    color=_color;
-    posX=_posX;
-    posY=_posY;
-    largo=_largo;
-    ancho=_ancho;
-}
-
-
-void Vehiculo::mover(bool confirmacion){
+Vehiculo::Vehiculo(int _orientacion, std::string _color, int _posX, int _posY,
+                   int _largo, int _ancho, int _capacidad, int _id)
+    : id(_id), orientacion(_orientacion), color(_color), posX(_posX), posY(_posY),
+      largo(_largo), ancho(_ancho), capacidad(_capacidad), abordo(0) {
 
 }
 
-bool Vehiculo::estaLleno(){
+Vehiculo::~Vehiculo() {}
 
+//void Vehiculo::mover(bool confirmacion){}
+
+bool Vehiculo::estaLleno() const{
+    return abordo >= this->getCapacidad();
 }
 
-double Vehiculo::getPositionX() const{
+int Vehiculo::getCapacidad() const{
+    return capacidad;
+}
+
+int Vehiculo::getId() const{
+    return id;
+}
+
+int Vehiculo::getOcupados() const{
+    return abordo;
+}
+
+int Vehiculo::getPositionX() const{
     return posX ;
 }
 
-double Vehiculo::getPositionY() const{
+int Vehiculo::getPositionY() const{
     return posY ;
 }
 
-double Vehiculo::getLargo() const{
+int Vehiculo::getLargo() const{
     return largo;
 }
 
-double Vehiculo::getAncho() const{
+int Vehiculo::getAncho() const{
     return ancho;
 }
 
@@ -50,7 +60,15 @@ void Vehiculo::setPositionY(double nuevaPosY){
     this-> posY=nuevaPosY;
 }
 
-void Vehiculo::subirPasajeros(Pasajero &pasajero){
+void Vehiculo::setAbordo(){
+    abordo++;
+}
 
+bool Vehiculo::subirPasajeros(const Pasajero &pasajero){
+    if (pasajero.getColor()==color && !estaLleno()){
+        this->setAbordo();
+        return true;
+    }
+    return false;
 }  
 
