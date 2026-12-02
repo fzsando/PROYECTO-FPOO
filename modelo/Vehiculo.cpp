@@ -2,7 +2,7 @@
 #include "Tablero.h"
 
 Vehiculo::Vehiculo(int _orientacion, std::string _color, int _posX, int _posY,
-                   int _largo, int _ancho, int _capacidad, int _id)
+                   int _largo, int _ancho, int _id, int _capacidad)
     : id(_id), orientacion(_orientacion), color(_color), posX(_posX), posY(_posY),
       largo(_largo), ancho(_ancho), capacidad(_capacidad), abordo(0) {
 

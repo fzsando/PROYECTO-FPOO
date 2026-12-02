@@ -28,11 +28,11 @@ class Vehiculo {
 
     public:
         /**
-         * @param _capacidad asientos totales (asegurese de que sea > 0).
+         * @param _capacidad asientos totales
          * @param _id identificador con el que el jugador selecciona el vehiculo.
          */
         Vehiculo(int _orientacion, std::string _color, int _posX, int _posY,
-                 int _largo, int _ancho, int _capacidad = 1, int _id = 0);
+                 int _largo, int _ancho, int _id = 0, int _capacidad = 0);
         /** @brief Destructor virtual: se borran vehiculos a traves de Vehiculo*. */
         virtual ~Vehiculo();
 
