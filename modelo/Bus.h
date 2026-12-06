@@ -10,7 +10,8 @@ class Bus : public Vehiculo {
         /** @brief Capacidad que se usa si el nivel no indica una valida. */
         static const int CAPACIDAD_POR_DEFECTO = 40;
 
-        Bus(int _orientacion, std::string _color, int _posX, int _posY, int _id = 0);
-        std::string getTipo() const override;
+    Bus(int _orientacion, std::string _color, int _posX, int _posY,
+        int _capacidad = CAPACIDAD_POR_DEFECTO, int _id = 0);
+    std::string getTipo() const override;
 };
 #endif

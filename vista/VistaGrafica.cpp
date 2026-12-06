@@ -1,4 +1,6 @@
 #include "VistaGrafica.h"
+#include "../graphics/Recursos.h"
+#include "../controlador/AdaptadorFilas.h"
 #include "../modelo/Tablero.h"
 #include "../modelo/Vehiculo.h"
 #include "../modelo/FilaEstatica.h"
@@ -71,12 +73,10 @@ void VistaGrafica::mostrarZonas(ZonaParqueo z[]) {
 }
 
 void VistaGrafica::mostrarFilas(FilaEstatica& e, FilaRotatoria& r) {
-    estado.filasPasajeros.rotatoria = r.colores();
+    estado.filasPasajeros = AdaptadorFilas::convertir(r, e);
     for (const std::string& color : estado.filasPasajeros.rotatoria) {
         registrarColor(color);
     }
-    estado.filasPasajeros.posicionEmbarque = r.getPosicionEmbarque();
-    estado.filasPasajeros.cantidadEstatica = e.cantidad();
 }
 
 void VistaGrafica::recalcularGrupos() {

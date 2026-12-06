@@ -8,8 +8,9 @@
 class Carro : public Vehiculo {
 
     public:
+        static const int CAPACIDAD_POR_DEFECTO = 16;
 
-        Carro(int _orientacion, std::string _color, int _posX, int _posY, int _id = 0);
+        Carro(int _orientacion, std::string _color, int _posX, int _posY, int _capacidad = CAPACIDAD_POR_DEFECTO, int _id = 0);
         std::string getTipo() const override;
 };
 #endif
