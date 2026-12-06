@@ -16,79 +16,97 @@ int Tablero::getColumnas() const {
      return columnas; 
 }
 
-     
 void Tablero::addVehiculoGrid(const std::vector<Vehiculo*> &vehiculos){// ubicara cada elemento en el tablero.
-    for (Vehiculo* v:vehiculos) {
-          int i= v->getPositionX();
-          int j= v->getPositionY();
-          if (filas<i||i<0||j<0||columnas<j){
-               throw std::invalid_argument("Posicion afuera del tablero.");
-          }
-          else {
-               int largo= v->getLargo();
-               int orientacion= v->getOrientacion();
-               if (largo==3){
-                    switch (orientacion){
-                    case 1:
-                         for (int it=0; it<3; it++){
-                              grid[i-it][j]=v;
-                         }
+    for (Vehiculo* v : vehiculos) {
+        int i= v->getPositionX();
+        int j= v->getPositionY();
+        int largo= v->getLargo();
+        int orientacion= v->getOrientacion();
+        int ifinal=0;
+        int jfinal=0;
+
+        switch (orientacion) {// calcula la pos de la cola de cada vehiculo
+            case 1: 
+               ifinal=i+(largo-1); 
+               break;
+            case 2: 
+               ifinal=i-(largo-1);
+               break;
+            case 3: 
+               jfinal=j+(largo-1);
+               break;
+            case 4: 
+               jfinal=j-(largo-1);
+               break;
+            default: throw std::invalid_argument("Orientacion invalida.");
+        }
+
+        if (i < 0 || i >= filas || j < 0 || j >= columnas ||
+            ifinal < 0 || ifinal >= filas || jfinal < 0 || jfinal >= columnas) {//valida que tanto la pos de la cabeza como la de la cola del vehiculo 
+            throw std::invalid_argument("Posicion afuera del tablero.");        //esten dentro del tab
+        }
+        else {
+            for (int it = 0; it < largo; it++) {//valida si esta libre cada pos del vehiculo 
+                int posx = i, posy = j;
+                switch (orientacion) {
+                    case 1: 
+                         posx=i+it;
                          break;
-                    case 2:
-                         for (int it=0; it<3; it++){
-                              grid[i+it][j]=v;
-                         }
+                    case 2: 
+                         posx=i-it;
                          break;
-                    case 3:
-                         for (int it=0; it<3; it++){
-                              grid[i][j+it]=v;
-                         }
+                    case 3: 
+                         posy=j+it; 
                          break;
-                    case 4:
-                         for (int it=0; it<3; it++){
-                              grid[i][j-it]=v;
-                         }
+                    case 4: 
+                         posy=j-it;
                          break;
+                }
+                if (grid[posx][posy] != nullptr) {
+                    throw std::invalid_argument("Pos del tablero ocupada.");
+                }
+            }
+
+            switch (orientacion) {
+                case 1:
+                    for (int it = 0; it < largo; it++) {
+                        grid[i+it][j] = v;
                     }
-               }
-               else {
-                    switch (orientacion){
-                    case 1:
-                         for (int it=0; it<2; it++){
-                              grid[i-it][j]=v;
-                         }
-                         break;
-                    case 2:
-                         for (int it=0; it<2; it++){
-                              grid[i+it][j]=v;
-                         }
-                         break;
-                    case 3:
-                         for (int it=0; it<2; it++){
-                              grid[i][j+it]=v;
-                         }
-                         break;
-                    case 4:
-                         for (int it=0; it<2; it++){
-                              grid[i][j-it]=v;
-                         }
-                         break;
+                    break;
+                case 2:
+                    for (int it = 0; it < largo; it++) {
+                        grid[i-it][j] = v;
                     }
-               }
-          }
-    }            
+                    break;
+                case 3:
+                    for (int it = 0; it < largo; it++) {
+                        grid[i][j+it] = v;
+                    }
+                    break;
+                case 4:
+                    for (int it = 0; it < largo; it++) {
+                        grid[i][j-it] = v;
+                    }
+                    break;
+            }
+        }
+    }
 }
 
+void Tablero::avanceVehiculo(const Vehiculo* v){
+     if (puedeMover(v)){
 
+     }
+}
 //bool Tablero::hayColision(const Vehiculo* v) const{} innecesario, ya puedeMover detecta colisiones
 
 
 bool Tablero::puedeMover(const Vehiculo* v){//depende del vehiculo que solicite la accion
      int orientacion= v->getOrientacion();
-     int posx= v->getPositionX();
-     int posy= v->getPositionY();
+     int i= v->getPositionX();
+     int j= v->getPositionY();
      if  (orientacion==1){
-          if (grid[posx-1][posy]==nullptr){
+          if (grid[i-1][j]==nullptr){
                return true;
           }
           else {
@@ -96,7 +114,7 @@ bool Tablero::puedeMover(const Vehiculo* v){//depende del vehiculo que solicite 
           }
      }
      else if (orientacion==2){
-          if (grid[posx+1][posy]==nullptr){
+          if (grid[i+1][j]==nullptr){
                return true;
           }
           else {
@@ -104,7 +122,7 @@ bool Tablero::puedeMover(const Vehiculo* v){//depende del vehiculo que solicite 
           }
      }
      else if (orientacion==3){
-          if (grid[posx][posy-1]==nullptr){
+          if (grid[i][j-1]==nullptr){
                return true;
           }
           else {
@@ -112,7 +130,7 @@ bool Tablero::puedeMover(const Vehiculo* v){//depende del vehiculo que solicite 
           }
      }
      else if (orientacion==4){
-          if (grid[posx][posy+1]==nullptr){
+          if (grid[i][j+1]==nullptr){
                return true;
           }
           else {
@@ -120,7 +138,8 @@ bool Tablero::puedeMover(const Vehiculo* v){//depende del vehiculo que solicite 
           }
      }                                         
 }                                             // o se analiza segun el vehiculo en el que se realiza el click                                                                  
-                           
+         
+
 
 void Tablero::eliminarVehiculo(const Vehiculo* v){ //if puedeMover es true, se realiza en el mismo vehiculo seleccionado eliminarVehiculo para sacarlo del tablero
      for (auto& fila : grid)                      // y luego deberia realizarse ocupar de zonaParqueo
