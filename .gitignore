@@ -9,3 +9,6 @@ tests/test_*
 !tests/test_*.cpp
 
 docs_doxygen/
+
+# Ejecutable del juego completo
+juego.exe

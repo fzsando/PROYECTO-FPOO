@@ -228,8 +228,13 @@ int PantallaJuego::pedirSeleccion() {
             if (const auto* tecla = evento->getIf<sf::Event::KeyPressed>()) {
                 if (tecla->code == sf::Keyboard::Key::Backspace && !entrada.empty())
                     entrada.pop_back();
-                else if (tecla->code == sf::Keyboard::Key::Escape)
+                else if (tecla->code == sf::Keyboard::Key::Escape) {
+                    if (entrada.empty()) {  // sin numero a medias: el jugador abandona la partida
+                        esperandoSeleccion = false;
+                        return -1;
+                    }
                     entrada.clear();
+                }
                 else if (tecla->code == sf::Keyboard::Key::Enter && !entrada.empty()) {
                     esperandoSeleccion = false;
                     return std::stoi(entrada);
@@ -260,11 +265,14 @@ void PantallaJuego::esperarCierre() {
     while (ventana.isOpen()) {
         while (const std::optional evento = ventana.pollEvent()) {
             bool listo = espera.getElapsedTime().asSeconds() > 0.5f;
-            if (evento->is<sf::Event::Closed>() ||
-                (listo && (evento->is<sf::Event::KeyPressed>() || evento->is<sf::Event::MouseButtonPressed>()))) {
+            if (evento->is<sf::Event::Closed>()) {
                 ventana.close();
                 return;
             }
+            // Con una tecla o un clic la ventana sigue abierta: quien llamo decide que sigue
+            // (por ejemplo, volver al menu principal).
+            if (listo && (evento->is<sf::Event::KeyPressed>() || evento->is<sf::Event::MouseButtonPressed>()))
+                return;
         }
         dibujarCuadro();
     }
