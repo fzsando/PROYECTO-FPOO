@@ -167,6 +167,12 @@ bool Controlador::hayVictoria() {
 }
 
 bool Controlador::hayDerrota() {
-    if (filaRotatoria == nullptr) return false;
-    return ciclo.hayBloqueo(*filaRotatoria, parqueo);
+    if (filaRotatoria == nullptr || tablero == nullptr) return false;
+    if (ciclo.hayBloqueo(*filaRotatoria, parqueo)) {
+        return true;
+    }
+    if (!ciclo.puedeAbordarAlguno(*filaRotatoria, parqueo) && !tablero->tieneSalidaPosible()) {
+        return true;
+    }
+    return false;
 }

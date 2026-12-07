@@ -103,6 +103,88 @@ void Tablero::eliminarVehiculo(const Vehiculo* v) {
     listaVehiculos.eliminarVehiculo(const_cast<Vehiculo*>(v));
 }
 
+bool Tablero::tieneSalidaPosible() const {
+    const std::vector<Vehiculo*>& vehs = const_cast<Vvehiculos&>(listaVehiculos).getVvehiculos();
+    if (vehs.empty()) return false;
+
+    std::vector<std::vector<const Vehiculo*>> simGrid(filas, std::vector<const Vehiculo*>(columnas, nullptr));
+    std::vector<const Vehiculo*> pendientes;
+
+    for (Vehiculo* v : vehs) {
+        if (v == nullptr) continue;
+        pendientes.push_back(v);
+        int x = v->getPositionX();
+        int y = v->getPositionY();
+        int largo = v->getLargo();
+        int orientacion = v->getOrientacion();
+        bool horizontal = (orientacion == 3 || orientacion == 4);
+        for (int k = 0; k < largo; k++) {
+            int cx = x + (horizontal ? k : 0);
+            int cy = y + (horizontal ? 0 : k);
+            if (cx >= 0 && cx < columnas && cy >= 0 && cy < filas) {
+                simGrid[cy][cx] = v;
+            }
+        }
+    }
+
+    bool progreso = true;
+    while (progreso && !pendientes.empty()) {
+        progreso = false;
+        for (size_t i = 0; i < pendientes.size(); i++) {
+            const Vehiculo* v = pendientes[i];
+            int orientacion = v->getOrientacion();
+            int dx = (orientacion == 4) ? 1 : (orientacion == 3) ? -1 : 0;
+            int dy = (orientacion == 2) ? 1 : (orientacion == 1) ? -1 : 0;
+            bool horizontal = (orientacion == 3 || orientacion == 4);
+            int largo = v->getLargo();
+
+            int curX = v->getPositionX();
+            int curY = v->getPositionY();
+            bool puedeSalir = false;
+
+            while (true) {
+                int nx = curX + dx;
+                int ny = curY + dy;
+                bool fuera = false;
+                bool choca = false;
+
+                for (int k = 0; k < largo; k++) {
+                    int cx = nx + (horizontal ? k : 0);
+                    int cy = ny + (horizontal ? 0 : k);
+                    if (cx < 0 || cy < 0 || cx >= columnas || cy >= filas) {
+                        fuera = true;
+                    } else if (simGrid[cy][cx] != nullptr && simGrid[cy][cx] != v) {
+                        choca = true;
+                    }
+                }
+
+                if (fuera) {
+                    puedeSalir = true;
+                    break;
+                }
+                if (choca) {
+                    break;
+                }
+                curX = nx;
+                curY = ny;
+            }
+
+            if (puedeSalir) {
+                for (auto& fila : simGrid) {
+                    for (auto& celda : fila) {
+                        if (celda == v) celda = nullptr;
+                    }
+                }
+                pendientes.erase(pendientes.begin() + i);
+                progreso = true;
+                break;
+            }
+        }
+    }
+
+    return pendientes.size() < vehs.size();
+}
+
 int Tablero::moverVehiculo(int id, bool hayZonaLibre, Vehiculo*& saliente) {
     saliente = nullptr;
     Vehiculo* v = nullptr;
