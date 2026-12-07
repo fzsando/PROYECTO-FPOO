@@ -30,6 +30,22 @@ La demo (`test_graphics.cpp`) usa una lógica **falsa**, solo para probar los gr
 - Saca los 6 vehículos para ganar (por ejemplo, en el orden 1, 6, 3, 2, 4, 5).
 - Escribe `0` + Enter para ver la pantalla de derrota.
 
+## Menú principal y flujo del juego completo
+
+El juego completo (con el modelo y el `Controlador` reales) se compila desde la raíz
+del repositorio con `make run`. Arranca en el menú (`PantallaMenu`):
+
+- **Iniciar**: juega desde el nivel 1. **Seleccionar nivel**: elige el nivel 1, 2 o 3.
+  **Salir** (o Escape): termina el programa.
+- Al terminar una partida (victoria o derrota, y luego una tecla o un clic) se vuelve al menú.
+- Durante la partida, **Escape** (sin un número a medio escribir) abandona la partida y
+  vuelve al menú.
+- Cerrar cualquier ventana con la **X** termina el programa.
+
+El ciclo vive en `main.cpp`: el menú devuelve lo que eligió el jugador (`ResultadoMenu`)
+y por cada partida se crea una `VistaGrafica` y un `Controlador` nuevos. Igual que
+`PantallaJuego`, el menú no decide nada del juego.
+
 ## Cómo se aplican los principios de POO
 
 ### Abstracción

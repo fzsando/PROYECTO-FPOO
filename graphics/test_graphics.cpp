@@ -234,7 +234,7 @@ int demoInteractiva() {
     while (pantalla.estaAbierta()) {
         int id = pantalla.pedirSeleccion();
         if (id < 0)
-            break;  // cerraron la ventana
+            break;  // cerraron la ventana o presionaron Escape
         if (id == 0) {
             pantalla.mostrarMensaje(TipoMensaje::Derrota, "El tráfico quedó bloqueado");
             pantalla.esperarCierre();
@@ -245,9 +245,11 @@ int demoInteractiva() {
         if (demo.pasajeros.empty()) {
             pantalla.mostrarMensaje(TipoMensaje::Victoria, "Todos los pasajeros abordaron");
             pantalla.esperarCierre();
+            break;
         } else if (hayDerrota(demo)) {
             pantalla.mostrarMensaje(TipoMensaje::Derrota, "El tráfico quedó bloqueado");
             pantalla.esperarCierre();
+            break;
         }
     }
     return 0;

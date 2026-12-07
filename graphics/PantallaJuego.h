@@ -32,10 +32,11 @@ public:
 
     // Espera a que el jugador elija un vehiculo: clic sobre el, o escribir el numero + Enter.
     // Devuelve el numero elegido (puede no existir: eso lo valida la logica),
-    // o -1 si el jugador cerro la ventana.
+    // o -1 si el jugador cerro la ventana o presiono Escape (abandona la partida).
     int pedirSeleccion();
 
     // Mantiene la pantalla final hasta que el jugador presione una tecla o cierre la ventana.
+    // Con una tecla la ventana sigue abierta (estaAbierta() == true); si la cerro, queda cerrada.
     void esperarCierre();
 
     // Deja la pantalla quieta unos segundos (por ejemplo, para que se vea el abordaje).
